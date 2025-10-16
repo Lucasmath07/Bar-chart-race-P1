@@ -6,7 +6,12 @@ Breve descrição do projeto.
 # Author(s)
 
 <!-- TODO -->
-Indique o nome do autor e email.
+
+Nome: Lucas Matheus Ferreira da Rocha
+Email: lucas.mat.ferr.roch@gmail.com
+
+Nome: Gabriel Santa Rosa Cortez
+Email: gabriel.santa.709@ufrn.com.br
 
 # Problems found or limitations
 

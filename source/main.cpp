@@ -31,21 +31,52 @@
  */
 
 #include <cstdlib> // EXIT_SUCCESS
+#include <string> 
+#include <iostream>
 
-#include "bcr_am.h"
+//#include "bcr_am.h"
 
 class RunningOptions{
   unsigned short int qtd_barras{};
   unsigned short int qtd_frames{};
   std::string arquivo;
 
-  RunningOptions(unsigned short int qb{5}, unsigned short int qf{24}, std::string caminho{""}){
-    qtd_barras{qb};
-    qtd_frames{qf};
+  //construtor
+  RunningOptions(unsigned short int qb=5, unsigned short int qf=24, std::string caminho = ""){
+    qtd_barras=qb;
+    qtd_frames=qf;
     arquivo = caminho;
+  };
+  public:
+    void usage(std::string msg){
+      std::cout << "Erro: " << msg << "\n";
+      
+      std::cout << R"(
+      Usage: bcr [<options>] <input_data_file>
+        Bar Chart Race options:
+            -b  <num> Max # of bars in a single char.
+                Valid range is [1,15]. Default values is 5.
+            -f  <num> Animation speed in fps (frames per second).
+                Valid range is [1,24]. Default value is 24.)" << "\n";
+    }
+    void validar_arqumentos(int argc, char *argv[]){
+      for(int i =1; i < argc; ++i){
+        if(argv[i] == "-b" or argv[i] == "-B"){
 
-  }
-}
+        }
+        else if(argv[i] == "-f" or argv[i] == "-F"){
+        }
+        else{
+          std::string  possivel_arquivo = argv[i];
+        }
+      
+      //se os argumentos forem vazios printar o help 
+      //validar argumentos de entrada
+      //se os argumentos forem vazios, chamar os construtor default
+      //se tiver erros nos argumentos retornar erros
+    }
+  private:
+};
 class AnimationManager{
 public:
   void initialize(){}
@@ -58,18 +89,20 @@ public:
 private:
 };
 
-int main(int argc, char **argv) {
+class AnimationController{};
+
+int main(int argc, char *argv[]){
   AnimationController animation; //classe
 
   // Parse CLI options or .INI file.
-  animation.initialize(argc, argv);
+  //animation.initialize(argc, argv);
 
   // The Game Loop architecture or design pattern.
-  while(not animation.is_over()){
-    animation.process_events();
-    animation.update();
-    animation.render();
-  }
+  //while(not animation.is_over()){
+    //animation.process_events();
+    //animation.update();
+    //animation.render();
+  //}
 
   return EXIT_SUCCESS;
 }

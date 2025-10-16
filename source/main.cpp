@@ -34,14 +34,38 @@
 
 #include "bcr_am.h"
 
+class RunningOptions{
+  unsigned short int qtd_barras{};
+  unsigned short int qtd_frames{};
+  std::string arquivo;
+
+  RunningOptions(unsigned short int qb{5}, unsigned short int qf{24}, std::string caminho{""}){
+    qtd_barras{qb};
+    qtd_frames{qf};
+    arquivo = caminho;
+
+  }
+}
+class AnimationManager{
+public:
+  void initialize(){}
+
+  void process(){}
+
+  void update(){}
+
+  void render(){}
+private:
+};
+
 int main(int argc, char **argv) {
-  AnimationController animation;
+  AnimationController animation; //classe
 
   // Parse CLI options or .INI file.
   animation.initialize(argc, argv);
 
   // The Game Loop architecture or design pattern.
-  while (not animation.is_over()) {
+  while(not animation.is_over()){
     animation.process_events();
     animation.update();
     animation.render();

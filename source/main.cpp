@@ -41,6 +41,20 @@ class RunningOptions{
   unsigned short int qtd_frames{};
   std::string arquivo;
 
+bool ValidarArgumentoDeTamanho(const std::string &Argumento)
+{
+
+  for(size_t i = 0; Argumento.length() > i; i++)
+  {
+    if(!std::isdigit(Argumento[i]))
+    {
+      return false;
+    }
+  }
+
+  return true;
+}
+
   //construtor
   RunningOptions(unsigned short int qb=5, unsigned short int qf=24, std::string caminho = ""){
     qtd_barras=qb;
@@ -60,22 +74,34 @@ class RunningOptions{
                 Valid range is [1,24]. Default value is 24.)" << "\n";
     }
     void validar_arqumentos(int argc, char *argv[]){
+      char *possivel_arquivo[argc]; //guarda os possiveis arquivos. Tem tamanho arc só por garantia.
       for(int i =1; i < argc; ++i){
         if(argv[i] == "-b" or argv[i] == "-B"){
-
+          //fazer leitura do numero maximo de barras(graficos)
+          if(i+1 < argc){
+            ++i;
+            if(!ValidarArgumentoDeTamanho(argv[i])){
+              //reportar erro ou informar uso do default
+            }
+            qtd_barras = std::stoi(argv[i]);
+          }
+          //TODO: fazer else
         }
         else if(argv[i] == "-f" or argv[i] == "-F"){
+          //fazer leitura da velocidade da animação  
         }
         else{
-          std::string  possivel_arquivo = argv[i];
+          possivel_arquivo[i] = argv[i]; //guarda um possivel arquivo para configuração
         }
-      
-      //se os argumentos forem vazios printar o help 
-      //validar argumentos de entrada
-      //se os argumentos forem vazios, chamar os construtor default
-      //se tiver erros nos argumentos retornar erros
+        
+
+        //chamar verificação para possiveis argumentos
+
+        //se os argumentos forem vazios printar o help 
+        //validar argumentos de entrada
+        //se os argumentos forem vazios, chamar os construtor default
+        //se tiver erros nos argumentos retornar erros
     }
-  private:
 };
 class AnimationManager{
 public:

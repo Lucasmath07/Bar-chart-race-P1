@@ -33,9 +33,11 @@
 #include <cstdlib> // EXIT_SUCCESS
 #include <string> 
 #include <iostream>
+#include <vector>
+#include <filesystem>
 
 //#include "bcr_am.h"
-
+namespace fs = std::filesystem;
 class RunningOptions{
   unsigned short int qtd_barras{};
   unsigned short int qtd_frames{};
@@ -72,9 +74,11 @@ bool ValidarArgumentoDeTamanho(const std::string &Argumento)
                 Valid range is [1,15]. Default values is 5.
             -f  <num> Animation speed in fps (frames per second).
                 Valid range is [1,24]. Default value is 24.)" << "\n";
+                exit(EXIT_FAILURE); 
     }
-    void validar_arqumentos(int argc, char *argv[]){
-      char *possivel_arquivo[argc]; //guarda os possiveis arquivos. Tem tamanho arc só por garantia.
+    void validar_argumentos(int argc, char *argv[]){
+      std::vector<std::string> possivel_arquivo; //guarda os possiveis arquivos. Tem tamanho arc só por garantia.
+
       for(int i =1; i < argc; ++i){
         if(argv[i] == "-b" or argv[i] == "-B"){
           //fazer leitura do numero maximo de barras(graficos)
@@ -82,18 +86,28 @@ bool ValidarArgumentoDeTamanho(const std::string &Argumento)
             ++i;
             if(!ValidarArgumentoDeTamanho(argv[i])){
               //reportar erro ou informar uso do default
+              std::cout << "Usando tamanho padrão: 5\n";
             }
             qtd_barras = std::stoi(argv[i]);
           }
           //TODO: fazer else
         }
         else if(argv[i] == "-f" or argv[i] == "-F"){
-          //fazer leitura da velocidade da animação  
+          
+          if(i+1 < argc){
+            ++i;
+            if(!ValidarArgumentoDeTamanho(argv[i])){
+              //reportar erro ou informar uso do default
+              std::cout << "Usando tamanho padrão: 5\n";
+            }
+            qtd_frames = std::stoi(argv[i]);
+          }
         }
         else{
-          possivel_arquivo[i] = argv[i]; //guarda um possivel arquivo para configuração
+          possivel_arquivo[i] = argv[i]; //guarda um possivel arquivo
         }
-        
+        validar_arquivos(possivel_arquivo); //vai fazer a validação dos arquivos 
+
 
         //chamar verificação para possiveis argumentos
 
@@ -101,7 +115,34 @@ bool ValidarArgumentoDeTamanho(const std::string &Argumento)
         //validar argumentos de entrada
         //se os argumentos forem vazios, chamar os construtor default
         //se tiver erros nos argumentos retornar erros
+      }
     }
+    void validar_arquivos(std::vector<std::string>& possivel_arquivo){
+      auto first{possivel_arquivo.begin()};
+      auto last{possivel_arquivo.end()};
+      bool tem_arquivo_valido{false};
+
+      while(first != last){
+        fs::path verificar{*first}; //objeto path para usar funçoes da biblioteca filesystem
+        
+        if(fs::exists(verificar)){ //retorna um booleano se o caminho exite realmente
+          if(fs::is_regular_file(verificar)){
+            tem_arquivo_valido = true;
+            //entrar na pasta
+          }
+          else if(fs::is_directory(verificar)){ //só precisa de um arquivo valido?
+            //precisa???
+          }
+        }
+
+      }
+      if(!tem_arquivo_valido){
+        usage("Não foi possivel ler nenhum arquivo");
+      }
+
+    }
+
+    
 };
 class AnimationManager{
 public:

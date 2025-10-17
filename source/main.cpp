@@ -38,6 +38,8 @@
 
 //#include "bcr_am.h"
 namespace fs = std::filesystem;
+
+#include "./help/help.hpp"
 class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo initialize..
 
 bool ValidarArgumentoDeTamanho(const std::string &Argumento)
@@ -61,18 +63,6 @@ bool ValidarArgumentoDeTamanho(const std::string &Argumento)
     //arquivo = caminho;
   //};
   public:
-    void usage(std::string msg){
-      std::cout << "Erro: " << msg << "\n";
-      
-      std::cout << R"(
-      Usage: bcr [<options>] <input_data_file>
-        Bar Chart Race options:
-            -b  <num> Max # of bars in a single char.
-                Valid range is [1,15]. Default values is 5.
-            -f  <num> Animation speed in fps (frames per second).
-                Valid range is [1,24]. Default value is 24.)" << "\n";
-                exit(EXIT_FAILURE); 
-    }
     void validar_argumentos(int argc, char *argv[]){
       std::vector<std::string> possivel_arquivo; //guarda os possiveis arquivos. Tem tamanho arc só por garantia.
 
@@ -163,9 +153,8 @@ private:
   unsigned short int qtd_barras{};
   unsigned short int qtd_frames{};
   std::string arquivo;
-
-    
 };
+
 class AnimationManager{
 public:
   void initialize(){}

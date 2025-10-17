@@ -1,4 +1,4 @@
-#include "./runningoptions.hpp"
+#include "runningoptions.hpp"
 #include "../help/help.hpp"
 
 

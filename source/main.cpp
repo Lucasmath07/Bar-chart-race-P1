@@ -40,7 +40,8 @@
 namespace fs = std::filesystem;
 
 #include "./help/help.hpp"
-class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo initialize..
+#include "RunningOptions/runningoptions.hpp"
+/*class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo initialize..
 
 bool ValidarArgumentoDeTamanho(const std::string &Argumento)
 {
@@ -153,7 +154,7 @@ private:
   unsigned short int qtd_barras{};
   unsigned short int qtd_frames{};
   std::string arquivo;
-};
+};*/
 
 class AnimationManager{
 public:
@@ -169,30 +170,33 @@ private:
 
 class AnimationController{};
 
+
 struct BarItem{
-    const std::string nome;
+     std::string nome;
     unsigned short int valor;
-    const std::string categoria;
+     std::string categoria;
 
     //construtor
-    BarItem(const std::string n, unsigned short int v, const std::string c, unsigned short int d) : 
+    
+    BarItem(const std::string n, unsigned short int v, const std::string c) : 
     nome(n), valor(v), categoria(c){}
 };
 using Pointer = BarItem* ;
 class BarChart{
 public:
-
+    //construtor
+    BarChart(unsigned short int ano=0) : data(ano) {}
     void add_dados(BarItem& s){
         bars.push_back(s);
     }
     size_t get_size_bars(){
         return bars.size();
     }
-    Pointer get_bars_begin(){
-        return &bars[0];
+    unsigned short int get_data(){
+        return data;
     }
-    Pointer get_bars_end(){
-        return &(bars[bars.size()-1]); //retorna o endereço do ultimo elemento
+    std::vector<BarItem>& get_bars(){
+        return bars;
     }
 
 private:
@@ -204,10 +208,33 @@ unsigned short int data;
 
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
-  RunningOptions runner;
+  //Teste da validação dos argumentos:
+  /*RunningOptions runner;
   runner.validar_argumentos(argc, argv);
   std::cout << runner.get_qtd_barras() << " " << runner.get_qtd_frames() << "\n";
+  */
 
+  //teste do funcionamento das classes:
+  BarItem cidade("Natal",10,"Nordste");
+  BarItem cidade2("Fortaleza",9,"Nordeste");
+  BarItem cidade3("São Paulo",20,"Sudeste");
+  BarChart ano_2025(2025);
+  ano_2025.add_dados(cidade);
+  ano_2025.add_dados(cidade2);
+  ano_2025.add_dados(cidade3);
+  
+  std::vector<BarChart> anos;
+  anos.push_back(ano_2025);
+  auto first = anos.begin();
+  auto last = anos.end();
+
+  for(auto& chart : anos){
+      std::cout << "Ano: " << chart.get_data() << "\n";
+
+      for(auto& item : chart.get_bars()){
+          std::cout << item.categoria << "\n";
+      }
+  }
 
   // Parse CLI options or .INI file.
   //animation.initialize(argc, argv);

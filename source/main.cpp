@@ -180,6 +180,39 @@ private:
 
 class AnimationController{};
 
+struct BarItem{
+    const std::string nome;
+    unsigned short int valor;
+    const std::string categoria;
+
+    //construtor
+    BarItem(const std::string n, unsigned short int v, const std::string c, unsigned short int d) : 
+    nome(n), valor(v), categoria(c){}
+};
+using Pointer = BarItem* ;
+class BarChart{
+public:
+
+    void add_dados(BarItem& s){
+        bars.push_back(s);
+    }
+    size_t get_size_bars(){
+        return bars.size();
+    }
+    Pointer get_bars_begin(){
+        return &bars[0];
+    }
+    Pointer get_bars_end(){
+        return &(bars[bars.size()-1]); //retorna o endereço do ultimo elemento
+    }
+
+private:
+std::vector<BarItem> bars;
+std::string titulo;
+unsigned short int qtd_total_barras;
+unsigned short int data;
+};
+
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
   RunningOptions runner;

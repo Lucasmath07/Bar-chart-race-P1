@@ -1,10 +1,7 @@
 #ifndef RUNNING_OPTIONS_HPP
 #define RUNNING_OPTIONS_HPP
 
-
-
 #include <string>
-#include <vector>
 
 class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo initialize..
 

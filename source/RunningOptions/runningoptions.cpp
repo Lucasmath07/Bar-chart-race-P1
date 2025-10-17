@@ -1,8 +1,6 @@
 #include "runningoptions.hpp"
 #include "../help/help.hpp"
 
-
-#include <iostream>
 #include <filesystem>
 #include <string>
 namespace fs = std::filesystem;
@@ -21,58 +19,55 @@ bool RunningOptions::ValidarArgumentoDeTamanho(const std::string &Argumento)
 }
 
 void RunningOptions::validar_argumentos(int argc, char *argv[]){
-    std::string possivel_arquivo{}; //guarda os possiveis arquivos. Tem tamanho arc só por garantia.
 
     for(int i = 1; i < argc; ++i)
     {
         std::string arg = argv[i];
-        if(arg == "-b" or arg == "-B")
+        if(arg[0] == '-')
         {
-            //fazer leitura do numero maximo de barras(graficos)
-            if(i+1 < argc)
+            if(arg[1] == 'b' or arg[1] == 'B')
             {
-                ++i;
-                if(!ValidarArgumentoDeTamanho(argv[i]))
+                if(i + 1 < argc)
                 {
-                    //reportar erro ou informar uso do default
-                    std::cout << "Usando tamanho padrão: 5\n";
+                    i++;
+                    if(ValidarArgumentoDeTamanho(argv[i]))
+                    {
+                        this->qtd_barras = std::stoi(argv[i]);
+                        continue;
+                    }
+                    usage("Argumento de numeração errado após o: " + arg);
                 }
-                qtd_barras = std::stoi(argv[i]);
-                continue;
-            } 
-            else
-            {
-                usage("faltou tamanho");
+                else
+                {
+                    usage("faltou argumento para seta a quantidade de barras");
+                }
             }
-        }
-        else if(arg == "-f" or arg == "-F")
-        {
-            if(i+1 < argc){
-                ++i;
-                if(!ValidarArgumentoDeTamanho(argv[i]))
-                {
-                    //reportar erro ou informar uso do default
-                    std::cout << "Usando tamanho padrão: 5\n";
-                }
-
-                qtd_frames = std::stoi(argv[i]);
-                continue;
-            } 
-            else
+            else if(arg[1] == 'f' or arg[1] == 'F')
             {
-                usage("faltou tamanho");
+                if(i + 1 < argc)
+                {
+                    i++;
+                    if(ValidarArgumentoDeTamanho(argv[i]))
+                    {
+                        this->qtd_frames = std::stoi(argv[i]);
+                        continue;
+                    }
+                    usage("Argumento de numeração errado após o: " + arg);
+                }
+            }
+            else 
+            {
+                usage("Argumento desconhecido: " + arg);
             }
         }
         else
         {
-            possivel_arquivo = arg; //guarda um possivel arquivo
-            if( validar_arquivos(possivel_arquivo))
+            if(validar_arquivos(arg))
             {
-                arquivo = possivel_arquivo;
+                this->arquivo = arg;
             }
         } 
     }
-    
 }
 
 //Nem preciso dessa função

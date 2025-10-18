@@ -132,7 +132,7 @@ std::vector<BarChart> LerAparti(const std::string caminho)
                 std::string categoria{}; //Categoria do registro
         
                 std::getline(ss, ano_string, ','); 
-                std::string ano = ano_string; //
+                DataRegistro = ano_string; //
                 std::getline(ss, label, ',');
                 std::getline(ss, pula, ',');
                 std::getline(ss, valor, ',');
@@ -167,6 +167,12 @@ int main(int argc, char *argv[]){
   //TresPrimeiraLinhas(titulo, escala, fonte, "testador.txt");
 
   std::vector<BarChart> Grafico = LerAparti("testador.txt");
-  std::cout << Grafico.end()->getData() << "\n";
+  auto first = Grafico.begin();
+
+  while(first != Grafico.end())
+  {
+    std::cout << first->getData() << "\n";
+    first++;
+  }
   return EXIT_SUCCESS;
 }

@@ -24,3 +24,30 @@ std::string BarChart::getTitulo() const {
 unsigned short int BarChart::getQtdTotalBarras() const {
     return qtd_total_barras;
 }
+
+std::string BarChart::getEscala() const{
+    return escala;
+}
+
+std::string BarChart::getFonte() const{
+    return fonte;
+}
+
+void BarChart::setData(const std::string &data){
+    this->data = data;
+}
+
+void BarChart::setEscala(const std::string &escala)
+{
+    this->escala = escala;
+}
+
+void BarChart::setFonte(const std::string &fonte)
+{
+    this->fonte = fonte;
+}
+
+void BarChart::setTitulo(const std::string &titulo)
+{
+    this->titulo = titulo;
+}

@@ -100,7 +100,7 @@ std::vector<BarChart> LerAparti(const std::string caminho)
             case 2 : escala = linha;
             case 1 : fonte = linha; 
         }
-        ComeceALeituraApartir++;
+        ComeceALeituraApartir--;
     }
 
     std::vector<BarChart> GraficoGeral;
@@ -167,6 +167,6 @@ int main(int argc, char *argv[]){
   //TresPrimeiraLinhas(titulo, escala, fonte, "testador.txt");
 
   std::vector<BarChart> Grafico = LerAparti("testador.txt");
-  
+  std::cout << Grafico.end()->getData() << "\n";
   return EXIT_SUCCESS;
 }

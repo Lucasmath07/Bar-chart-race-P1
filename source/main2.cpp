@@ -149,6 +149,8 @@ std::vector<BarChart> LerAparti(const std::string caminho)
             GraficoGeral.push_back(GraficoAtual);
         }
     }
+
+    return GraficoGeral;
 }
 
 int main(int argc, char *argv[]){
@@ -166,6 +168,5 @@ int main(int argc, char *argv[]){
 
   std::vector<BarChart> Grafico = LerAparti("testador.txt");
   
-
   return EXIT_SUCCESS;
 }

@@ -37,6 +37,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <algorithm>
 #include <vector>
 
 //includes de class
@@ -172,7 +173,13 @@ int main(int argc, char *argv[]){
   while(first != Grafico.end())
   {
     std::cout << first->getData() << "\n";
-    first++;
+    std::sort(first->getBars().begin(), first->getBars().end(), [] (BarItem a, BarItem b) {return a.getValor() > b.getValor();}  );
+    auto dados = first->getBars();
+    for(BarItem i : dados){
+        std::cout << i.getValor() << "\n";
+    }
+    std::cout << "\n";
+    ++first;
   }
   return EXIT_SUCCESS;
 }

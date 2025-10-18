@@ -22,7 +22,7 @@ public:
     void addDados(BarItem& item);
     
     std::string getData() const;
-    const std::vector<BarItem>& getBars() const;
+    std::vector<BarItem>& getBars();
     std::string getTitulo() const;
     unsigned short int getQtdTotalBarras() const;
     std::string getFonte() const;

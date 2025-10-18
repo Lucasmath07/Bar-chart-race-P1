@@ -13,7 +13,7 @@ std::string BarChart::getData() const {
     return data;
 }
 
-const std::vector<BarItem>& BarChart::getBars() const {
+std::vector<BarItem>& BarChart::getBars(){
     return bars;
 }
 

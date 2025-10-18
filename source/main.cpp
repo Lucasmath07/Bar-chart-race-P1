@@ -55,14 +55,15 @@ class AnimationController{};
 
 
 struct BarItem{
-     std::string nome;
+    std::string nome;
     unsigned short int valor;
-     std::string categoria;
+    std::string categoria;
 
     //construtor
     
     BarItem(const std::string n, unsigned short int v, const std::string c) : 
     nome(n), valor(v), categoria(c){}
+    
 };
 using Pointer = BarItem* ;
 class BarChart{
@@ -83,10 +84,10 @@ public:
     }
 
 private:
-std::vector<BarItem> bars;
-std::string titulo;
-unsigned short int qtd_total_barras;
-unsigned short int data;
+  std::vector<BarItem> bars;
+  std::string titulo;
+  unsigned short int qtd_total_barras;
+  unsigned short int data;
 };
 
 int main(int argc, char *argv[]){

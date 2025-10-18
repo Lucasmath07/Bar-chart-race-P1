@@ -31,13 +31,12 @@
  */
 
 #include <cstdlib> // EXIT_SUCCESS
-#include <string> 
 #include <iostream>
-#include <vector>
 
 //includes de class
 #include "RunningOptions/runningoptions.hpp"
-
+#include "./BarChart/BarChart.hpp"
+#include "./BarItem/BarItem.hpp"
 
 class AnimationManager{
 public:
@@ -53,42 +52,7 @@ private:
 
 class AnimationController{};
 
-
-struct BarItem{
-    std::string nome;
-    unsigned short int valor;
-    std::string categoria;
-
-    //construtor
-    
-    BarItem(const std::string n, unsigned short int v, const std::string c) : 
-    nome(n), valor(v), categoria(c){}
-    
-};
-using Pointer = BarItem* ;
-class BarChart{
-public:
-    //construtor
-    BarChart(unsigned short int ano=0) : data(ano) {}
-    void add_dados(BarItem& s){
-        bars.push_back(s);
-    }
-    size_t get_size_bars(){
-        return bars.size();
-    }
-    unsigned short int get_data(){
-        return data;
-    }
-    std::vector<BarItem>& get_bars(){
-        return bars;
-    }
-
-private:
-  std::vector<BarItem> bars;
-  std::string titulo;
-  unsigned short int qtd_total_barras;
-  unsigned short int data;
-};
+//using Pointer = BarItem* ;
 
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
@@ -101,10 +65,10 @@ int main(int argc, char *argv[]){
   BarItem cidade("Natal",10,"Nordste");
   BarItem cidade2("Fortaleza",9,"Nordeste");
   BarItem cidade3("São Paulo",20,"Sudeste");
-  BarChart ano_2025(2025);
-  ano_2025.add_dados(cidade);
-  ano_2025.add_dados(cidade2);
-  ano_2025.add_dados(cidade3);
+  BarChart ano_2025("2025");
+  ano_2025.addDados(cidade);
+  ano_2025.addDados(cidade2);
+  ano_2025.addDados(cidade3);
   
   std::vector<BarChart> anos;
   anos.push_back(ano_2025);
@@ -112,10 +76,10 @@ int main(int argc, char *argv[]){
   auto last = anos.end();
 
   for(auto& chart : anos){
-      std::cout << "Ano: " << chart.get_data() << "\n";
+      std::cout << "Ano: " << chart.getData() << "\n";
 
-      for(auto& item : chart.get_bars()){
-          std::cout << item.categoria << "\n";
+      for(auto& item : chart.getBars()){
+          std::cout << item.getCategoria() << "\n";
       }
   }
 

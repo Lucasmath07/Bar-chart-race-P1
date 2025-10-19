@@ -216,8 +216,8 @@ int main(int argc, char *argv[]){
 
   while(first != Grafico.end())
   {
-    std::system("clear"); //para limpar o terminal
-    
+    //std::system("clear"); //para limpar o terminal
+    std::cout << "\033[2J\033[1;1H";
     first->ordenarBarItem(*first);
     auto dados = first->getBars();
     std::vector<std::string> colors  = {GREEN, BLUE, YELLOW, RED, CYAN, MAGENTA};

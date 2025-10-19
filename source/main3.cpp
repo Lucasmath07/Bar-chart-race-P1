@@ -183,9 +183,9 @@ std::vector<BarChart> LerAparti(const std::string caminho)
 #define MAGENTA "\033[35m"
 #define CYAN    "\033[36m"
 
-void printColoredBar(const BarItem& item,const std::string& color, int valor_maximo, int maxWidth = 50) {
-    int barWidth = (item.getValor() * maxWidth) / valor_maximo; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
-    barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
+void printColoredBar(const BarItem& item,const std::string& color, int maxWidth = 50) {
+    int barWidth = (item.getValor() * maxWidth) / 25000; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
+    //barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
     const int largura_nome = 18;
     std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() <<"|";
     //std::cout << color;
@@ -225,15 +225,10 @@ int main(int argc, char *argv[]){
     std::cout << runner.getFonte() << "\n";
     std::cout << "\n"<< "Ano: "<<first->getData() << "\n\n";
     int colors_index = 0;
-    int valor_maximo = 0;
-    for(BarItem& b : dados){
-        if(b.getValor() > valor_maximo){
-            valor_maximo = b.getValor(); //pega o valor maximo da barra pra usar no print (evitar estouro)
-        }
-    }
+
     for(BarItem& i : dados){
         //std::cout << i.getValor() << "\n";
-        printColoredBar(i, colors[ colors_index % colors.size()],valor_maximo);
+        printColoredBar(i, colors[ colors_index % colors.size()]);
         std::cout << "\n"; //ver formatação melhor para organizar a distancia vertical
         colors_index++;
         

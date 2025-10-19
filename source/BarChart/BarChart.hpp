@@ -8,11 +8,11 @@
 class BarChart {
 private:
     std::vector<BarItem> bars;
-    std::string titulo{};
+    //std::string titulo{};
     unsigned short int qtd_total_barras{0};
     std::string data{};
-    std::string fonte{};
-    std::string escala{};
+    //std::string fonte{};
+    //std::string escala{};
 
 public:
     // Construtor
@@ -20,7 +20,9 @@ public:
     
     // Métodos para adicionar dados
     void addDados(BarItem& item);
-    
+    void ordenarBarItem(BarChart& BarChart);
+
+
     std::string getData() const;
     std::vector<BarItem>& getBars();
     std::string getTitulo() const;
@@ -29,9 +31,9 @@ public:
     std::string getEscala() const;
 
     void setData(const std::string &data);
-    void setEscala(const std::string &escla);
-    void setTitulo(const std::string &titulo);
-    void setFonte(const std::string &fonte);
+    //void setEscala(const std::string &escla);
+    //void setTitulo(const std::string &titulo);
+    //void setFonte(const std::string &fonte);
 };
 
 #endif

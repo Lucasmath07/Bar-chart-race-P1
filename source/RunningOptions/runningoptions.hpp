@@ -1,7 +1,12 @@
 #ifndef RUNNING_OPTIONS_HPP
 #define RUNNING_OPTIONS_HPP
 
+#include "../BarChart/BarChart.hpp"
+#include "../libs/text_color.h"
 #include <string>
+#include <utility>
+#include <vector>
+
 
 class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo initialize..
 
@@ -9,11 +14,18 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     unsigned short int qtd_barras{5};
     unsigned short int qtd_frames{24};
     std::string arquivo{};
+    std::string titulo{}; //Titulo do grafico
+    std::string fonte{}; //fonte do grafico
+    std::string escala{}; //escala do grafico
+    std::vector<BarChart> Graficos; //Conjunto de grafico para exibi na tela
+    std::vector<std::pair<std::string, Color::value_t>> categoriaEcor; //Aqui vou guarda as categorias, e fazer a associação a uma cor
 
   public:
     bool ValidarArgumentoDeTamanho(const std::string &Argumento);
     void validar_argumentos(int argc, char *argv[]);
     bool validar_arquivos(std::string& possivel_arquivo);
+    
+    
 
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
@@ -21,6 +33,16 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     inline unsigned short int get_qtd_frames(){
       return qtd_frames;
     }
+
+    std::string getTitulo() const;
+    std::string getFonte() const;
+    std::string getEscala() const;
+
+    void setTitulo(const std::string &titulo);
+    void setFonte(const std::string &fonte);
+    void setEscala(const std::string &escala);
+
+
 };
 
 #endif

@@ -85,3 +85,27 @@ bool RunningOptions::validar_arquivos(std::string& possivel_arquivo){
     }
     return false;
 };
+
+void RunningOptions::setEscala(const std::string &escala){
+    this->escala = escala;
+}
+
+void RunningOptions::setFonte(const std::string &fonte){
+    this->fonte = fonte;
+}
+
+void RunningOptions::setTitulo(const std::string &titulo){
+    this->titulo = titulo;
+}
+
+std::string RunningOptions::getEscala() const{
+    return escala;
+}
+
+std::string RunningOptions::getFonte() const{
+    return fonte;
+}
+
+std::string RunningOptions::getTitulo() const{
+    return titulo;
+}

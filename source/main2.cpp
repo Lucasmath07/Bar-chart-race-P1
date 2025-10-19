@@ -37,7 +37,6 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <algorithm>
 #include <vector>
 
 //includes de class
@@ -62,26 +61,26 @@ class AnimationController{};
 
 //using Pointer = BarItem* ;
 
-// void TresPrimeiraLinhas(std::string &titulo, std::string &escala, std::string &fonte, const std::string caminho)
-// {
-//     std::ifstream arv(caminho);
-//     if(not arv.is_open())
-//     {
-//         usage("Problema para abrir o arquivo");
-//     }
-//     unsigned short int i = 0;
-//     std::string linha;
-//     while(std::getline(arv, linha) and 3 > i)
-//     {
-//         switch (i) {
-//             case 0 : titulo = linha;
-//             case 1 : escala = linha;
-//             case 2 : fonte = linha; 
-//         }
-//         i++;
-//     }
-//     arv.close();
-// }
+void TresPrimeiraLinhas(RunningOptions &runner ,const std::string caminho)
+{
+    std::ifstream arv(caminho);
+    if(not arv.is_open())
+    {
+        usage("Problema para abrir o arquivo");
+    }
+    unsigned short int i = 0;
+    std::string linha;
+    while(std::getline(arv, linha) and 3 > i)
+    {
+        switch (i) {
+            case 0 : runner.setTitulo(linha);
+            case 1 : runner.setEscala(linha);
+            case 2 : runner.setFonte(linha);
+        }
+        i++;
+    }
+    arv.close();
+}
 
 std::vector<BarChart> LerAparti(const std::string caminho)
 {
@@ -92,19 +91,15 @@ std::vector<BarChart> LerAparti(const std::string caminho)
     {
         usage("Mensagem de erro, não conseguiu abrir o arquivo");
     }
+
     std::string linha{};
-    std::string titulo{}, escala{}, fonte{};
+    //std::string titulo{}, escala{}, fonte{};
     while(std::getline(arquivo, linha) and ComeceALeituraApartir > 0)
     {
-        switch (ComeceALeituraApartir) {
-            case 3 : titulo = linha;
-            case 2 : escala = linha;
-            case 1 : fonte = linha; 
-        }
         ComeceALeituraApartir--;
     }
 
-    std::vector<BarChart> GraficoGeral;
+    std::vector<BarChart> GraficoGeral; //Lugar onde vou guarda o conjunto de graficos, que por sua vez há um conjunto de barra
 
     size_t qtd_registro_por_linha{0};
     while(getline(arquivo, linha))
@@ -144,9 +139,9 @@ std::vector<BarChart> LerAparti(const std::string caminho)
                 GraficoAtual.addDados(RegistroDaLinha);
             }
             GraficoAtual.setData(DataRegistro);
-            GraficoAtual.setEscala(escala);
-            GraficoAtual.setFonte(fonte);
-            GraficoAtual.setTitulo(titulo);
+            // GraficoAtual.setEscala(escala);
+            // GraficoAtual.setFonte(fonte);
+            // GraficoAtual.setTitulo(titulo);
             GraficoGeral.push_back(GraficoAtual);
         }
     }
@@ -161,19 +156,15 @@ int main(int argc, char *argv[]){
   runner.validar_argumentos(argc, argv);
   std::cout << runner.get_qtd_barras() << " " << runner.get_qtd_frames() << "\n";
 
-
-  std::string titulo{};
-  std::string fonte{};
-  std::string escala{};
-  //TresPrimeiraLinhas(titulo, escala, fonte, "testador.txt");
-
+  TresPrimeiraLinhas(runner, "testador.txt");
   std::vector<BarChart> Grafico = LerAparti("testador.txt");
+
   auto first = Grafico.begin();
 
   while(first != Grafico.end())
   {
     std::cout << first->getData() << "\n";
-    std::sort(first->getBars().begin(), first->getBars().end(), [] (BarItem a, BarItem b) {return a.getValor() > b.getValor();}  );
+    first->ordenarBarItem(*first);
     auto dados = first->getBars();
     for(BarItem i : dados){
         std::cout << i.getValor() << "\n";

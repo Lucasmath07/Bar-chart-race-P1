@@ -181,5 +181,8 @@ int main(int argc, char *argv[]){
     std::cout << "\n";
     ++first;
   }
+  //o que falta:
+  //copiar a indeia de redenrização do exemplo
+  //adpatar a função printColoredBar pa receber um BarItem
   return EXIT_SUCCESS;
 }

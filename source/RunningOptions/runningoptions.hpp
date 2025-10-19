@@ -27,7 +27,8 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void Atribuircabecalho(const std::string caminho);
     void LerArquivo(const std::string caminho);
     void ExibirGrafico();
-
+    void desenharGraficoUnico(BarChart& grafico);
+    void ResumoDasInformacoes();
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
     }

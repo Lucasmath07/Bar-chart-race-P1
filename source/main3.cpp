@@ -59,11 +59,11 @@ int main(int argc, char *argv[]){
   //Teste da validação dos argumentos:
   RunningOptions runner;
   runner.validar_argumentos(argc, argv);
-  std::cout << runner.get_qtd_barras() << " " << runner.get_qtd_frames() << "\n";
-
-  runner.Atribuircabecalho("testador.txt");
+  runner.Atribuircabecalho("testador.txt"); //Titulo, fonte, escala
   runner.LerArquivo("testador.txt");
-
+  runner.ResumoDasInformacoes();
+  std::cin.get();
+  
   runner.ExibirGrafico();
   
   //o que falta:

@@ -1,14 +1,19 @@
 #include "runningoptions.hpp"
 #include "../help/help.hpp"
 
+#include <chrono>
 #include <cstddef>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <ios>
 #include <iostream>
+#include <ostream>
 #include <string>
 #include <thread>
 #include <vector>
 #include <sstream>
+#include <iomanip>
 namespace fs = std::filesystem;
 
 
@@ -218,14 +223,16 @@ std::vector<BarChart> RunningOptions::getGraficos() const{
 #define MAGENTA "\033[35m"
 #define CYAN    "\033[36m"
 
+
 //Para evitar que a função seja definida varias vezes
-inline void printColoredBar(const BarItem& item,const std::string& color, int maxWidth = 50) {
+inline void printColoredBar(const BarItem& item,const std::string& color) {
+    int maxWidth = 80;
     int barWidth = (item.getValor() * maxWidth) / 25000; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
     //barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
     const int largura_nome = 18;
-    std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() <<"|";
+    std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() << "|";
     //std::cout << color;
-    
+
     for (int i = 0; i < barWidth; i++) {
         std::cout << "█";
     }
@@ -234,36 +241,51 @@ inline void printColoredBar(const BarItem& item,const std::string& color, int ma
 
 void RunningOptions::ExibirGrafico(){
 
-  std::vector<BarChart> graficos = getGraficos();
-  auto first = graficos.begin();
+  auto first = this->graficos.begin(); //função begin para retornar o pointer para o primeiro barchart, o this para dizer que é o grafico do obj que chamou a função
 
+  std::system("clear"); // não é uma boa pratica, mas não encontrei nenhum outro jeito
   while(first != getGraficos().end())
   {
     //std::system("clear"); //para limpar o terminal
-    std::cout << "\033[2J\033[1;1H";
-    first->ordenarBarItem(*first);
-    auto dados = first->getBars();
-    std::vector<std::string> colors  = {GREEN, BLUE, YELLOW, RED, CYAN, MAGENTA};
-    std::cout << getTitulo() << "\n";
-    std::cout << getFonte() << "\n";
-    std::cout << "\n"<< "Ano: "<<first->getData() << "\n\n";
-    int colors_index = 0;
-
-    unsigned short int QuantidadeDeBarras = get_qtd_barras();
-    for(BarItem& i : dados){
-        if(QuantidadeDeBarras == 0)
-        {
-            break;
-        }
-        //std::cout << i.getValor() << "\n";
-        printColoredBar(i, colors[ colors_index % colors.size()]);
-        std::cout << "\n"; //ver formatação melhor para organizar a distancia vertical
-        colors_index++;
-        QuantidadeDeBarras--;
-    }
-    //std::cout << "\n";
-    size_t durantion = 1000 / get_qtd_frames();
-    std::this_thread::sleep_for(std::chrono::milliseconds(durantion));
-    ++first;
+    std::cout << "\033[J\033[1;1H"; //Sugestão da IA, \033 iniciar o comando ascii, [J apaga da posição atual até o final da tela, e [1;1H posicional o curso para a linha 1 coluna 1
+    desenharGraficoUnico(*first);
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000 / get_qtd_frames()));    
+    first++;
   }
+}
+
+void RunningOptions::desenharGraficoUnico(BarChart& grafico) {
+
+    grafico.ordenarBarItem(grafico); //Ordenar os barItem
+    auto dados = grafico.getBars();
+    std::vector<std::string> colors = {GREEN, BLUE, YELLOW, RED, CYAN, MAGENTA};
+    
+    //Cabeça
+    std::cout << std::right;
+    std::cout << std::setw(getTitulo().size() + 20) << getTitulo() << " " << "\n";
+    std::cout << std::setw(getTitulo().size()) << "Ano da análise: " << grafico.getData() << " " << "\n";
+    std::cout << std::string(80, '=') << "\n\n";
+    
+    //Meio
+    int qtd = get_qtd_barras();
+    for(int i = 0; i < dados.size() and i < qtd; i++) {
+        printColoredBar(dados[i], colors[i % colors.size()]);
+        std::cout << "\n";
+    }
+    
+    // Rodape
+    std::cout << "\n" << std::string(80, '-') << "\n";
+    std::cout << "Fonte: " << getFonte() << "\n";
+}
+
+void RunningOptions::ResumoDasInformacoes()
+{
+    std::cout << "Lendo o arquivo: " << arquivo << "\n";
+    std::cout << "Processando informações do arquivo" << "\n";
+    std::cout << "Nós temos" << getGraficos().size() << " graficos, cada um com " << get_qtd_barras() << " barras" << "\n";
+    std::cout << "Velocidade da animação " << get_qtd_frames() << "\n";
+    std::cout << "Titulo da análise: " << getTitulo() << "\n";
+    std::cout << "Fonte: " << getFonte() << "\n";
+    std::cout << "Nomes das categorias: " << "\n";
+    std::cout << "Clique no enter para iniciar..." << "\n";
 }

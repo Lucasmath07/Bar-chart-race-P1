@@ -172,6 +172,9 @@ int main(int argc, char *argv[]){
     std::cout << "\n";
     ++first;
   }
+  std::cout << runner.getTitulo() << "\n";
+  std::cout << runner.getFonte() << "\n";
+  
   //o que falta:
   //copiar a indeia de redenrização do exemplo
   //adpatar a função printColoredBar pa receber um BarItem

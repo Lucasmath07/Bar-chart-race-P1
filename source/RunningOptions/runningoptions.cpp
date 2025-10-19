@@ -1,11 +1,16 @@
 #include "runningoptions.hpp"
 #include "../help/help.hpp"
 
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <string>
+#include <thread>
 #include <vector>
+#include <sstream>
 namespace fs = std::filesystem;
+
 
 bool RunningOptions::ValidarArgumentoDeTamanho(const std::string &Argumento)
 {
@@ -133,7 +138,7 @@ void RunningOptions::Atribuircabecalho(const std::string caminho){
     arv.close();
 }
 
-void RunningOptions::LerArquivo(RunningOptions &runner, const std::string caminho){
+void RunningOptions::LerArquivo(const std::string caminho){
     int ComeceALeituraApartir = 3;
     std::ifstream arquivo(caminho);
     if(not arquivo.is_open())
@@ -192,13 +197,73 @@ void RunningOptions::LerArquivo(RunningOptions &runner, const std::string caminh
         }
     }
 
-    runner.setGraficos(GraficoGeral);
+    setGraficos(GraficoGeral);
 }
 
 void RunningOptions::setGraficos(const std::vector<BarChart> &graficos){
     this->graficos = graficos;
 }
 
-std::vector<BarChart> RunningOptions::getGraficos(){
+std::vector<BarChart> RunningOptions::getGraficos() const{
     return graficos;
+}
+
+
+// Códigos de escape ANSI para cores
+#define RESET   "\033[0m"
+#define RED     "\033[31m"
+#define GREEN   "\033[32m"
+#define YELLOW  "\033[33m"
+#define BLUE    "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN    "\033[36m"
+
+//Para evitar que a função seja definida varias vezes
+inline void printColoredBar(const BarItem& item,const std::string& color, int maxWidth = 50) {
+    int barWidth = (item.getValor() * maxWidth) / 25000; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
+    //barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
+    const int largura_nome = 18;
+    std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() <<"|";
+    //std::cout << color;
+    
+    for (int i = 0; i < barWidth; i++) {
+        std::cout << "█";
+    }
+    std::cout << RESET << " " << item.getValor() << std::endl;
+}
+
+void RunningOptions::ExibirGrafico(){
+
+  std::vector<BarChart> graficos = getGraficos();
+  auto first = graficos.begin();
+
+  while(first != getGraficos().end())
+  {
+    //std::system("clear"); //para limpar o terminal
+    std::cout << "\033[2J\033[1;1H";
+    first->ordenarBarItem(*first);
+    auto dados = first->getBars();
+    std::vector<std::string> colors  = {GREEN, BLUE, YELLOW, RED, CYAN, MAGENTA};
+    std::cout << getTitulo() << "\n";
+    std::cout << getFonte() << "\n";
+    std::cout << "\n"<< "Ano: "<<first->getData() << "\n\n";
+    int colors_index = 0;
+
+    unsigned short int QuantidadeDeBarras = get_qtd_barras();
+    for(BarItem& i : dados){
+        if(QuantidadeDeBarras == 0)
+        {
+            break;
+        }
+        //std::cout << i.getValor() << "\n";
+        printColoredBar(i, colors[ colors_index % colors.size()]);
+        std::cout << "\n"; //ver formatação melhor para organizar a distancia vertical
+        colors_index++;
+        QuantidadeDeBarras--;
+    }
+    //std::cout << "\n";
+    size_t durantion = 1000 / get_qtd_frames();
+    std::this_thread::sleep_for(std::chrono::milliseconds(durantion));
+    ++first;
+  }
 }

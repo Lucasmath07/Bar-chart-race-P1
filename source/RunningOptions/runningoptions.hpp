@@ -25,7 +25,8 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void validar_argumentos(int argc, char *argv[]);
     bool validar_arquivos(std::string& possivel_arquivo);
     void Atribuircabecalho(const std::string caminho);
-    void LerArquivo(RunningOptions &runner ,const std::string caminho);
+    void LerArquivo(const std::string caminho);
+    void ExibirGrafico();
 
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
@@ -42,7 +43,7 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void setFonte(const std::string &fonte);
     void setEscala(const std::string &escala);
     void setGraficos(const std::vector<BarChart> &graficos);
-    std::vector<BarChart> getGraficos();
+    std::vector<BarChart> getGraficos() const;
 
 };
 

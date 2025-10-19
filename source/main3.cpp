@@ -30,25 +30,13 @@
  * @remark On 2021-09-19 changed ...
  */
 
-#include <cstddef>
 #include <cstdio>
 #include <cstdlib> // EXIT_SUCCESS
-#include <fstream>
 #include <iostream>
-#include <sstream>
 #include <string>
-#include <vector>
-#include <algorithm>
-#include <thread>
-#include <random>
-#include <iomanip>
-
 
 //includes de class
 #include "RunningOptions/runningoptions.hpp"
-#include "./BarChart/BarChart.hpp"
-#include "./BarItem/BarItem.hpp"
-#include "help/help.hpp"
 
 class AnimationManager{
 public:
@@ -66,34 +54,6 @@ class AnimationController{};
 
 //using Pointer = BarItem* ;
 
-// Códigos de escape ANSI para cores
-#define RESET   "\033[0m"
-#define RED     "\033[31m"
-#define GREEN   "\033[32m"
-#define YELLOW  "\033[33m"
-#define BLUE    "\033[34m"
-#define MAGENTA "\033[35m"
-#define CYAN    "\033[36m"
-
-void printColoredBar(const BarItem& item,const std::string& color, int maxWidth = 50) {
-    int barWidth = (item.getValor() * maxWidth) / 25000; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
-    //barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
-    const int largura_nome = 18;
-    std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() <<"|";
-    //std::cout << color;
-    
-    for (int i = 0; i < barWidth; i++) {
-        std::cout << "█";
-    }
-    std::cout << RESET << " " << item.getValor() << std::endl;
-}
-
-
-
-
-
-
-
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
   //Teste da validação dos argumentos:
@@ -102,35 +62,9 @@ int main(int argc, char *argv[]){
   std::cout << runner.get_qtd_barras() << " " << runner.get_qtd_frames() << "\n";
 
   runner.Atribuircabecalho("testador.txt");
-  runner.LerArquivo(runner,"testador.txt");
+  runner.LerArquivo("testador.txt");
 
-  auto first = runner.getGraficos().begin();
-
-  while(first != runner.getGraficos().end())
-  {
-    //std::system("clear"); //para limpar o terminal
-    std::cout << "\033[2J\033[1;1H";
-    first->ordenarBarItem(*first);
-    auto dados = first->getBars();
-    std::vector<std::string> colors  = {GREEN, BLUE, YELLOW, RED, CYAN, MAGENTA};
-    std::cout << runner.getTitulo() << "\n";
-    std::cout << runner.getFonte() << "\n";
-    std::cout << "\n"<< "Ano: "<<first->getData() << "\n\n";
-    int colors_index = 0;
-
-    for(BarItem& i : dados){
-        //std::cout << i.getValor() << "\n";
-        printColoredBar(i, colors[ colors_index % colors.size()]);
-        std::cout << "\n"; //ver formatação melhor para organizar a distancia vertical
-        colors_index++;
-        
-    }
-    //std::cout << "\n";
-    std::this_thread::sleep_for(std::chrono::milliseconds(120));
-    ++first;
-    
-    
-  }
+  runner.ExibirGrafico();
   
   //o que falta:
   //copiar a indeia de redenrização do exemplo

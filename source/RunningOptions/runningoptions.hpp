@@ -17,15 +17,15 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     std::string titulo{}; //Titulo do grafico
     std::string fonte{}; //fonte do grafico
     std::string escala{}; //escala do grafico
-    std::vector<BarChart> Graficos; //Conjunto de grafico para exibi na tela
+    std::vector<BarChart> graficos; //Conjunto de grafico para exibi na tela
     std::vector<std::pair<std::string, Color::value_t>> categoriaEcor; //Aqui vou guarda as categorias, e fazer a associação a uma cor
 
   public:
     bool ValidarArgumentoDeTamanho(const std::string &Argumento);
     void validar_argumentos(int argc, char *argv[]);
     bool validar_arquivos(std::string& possivel_arquivo);
-    
-    
+    void Atribuircabecalho(const std::string caminho);
+    void LerArquivo(RunningOptions &runner ,const std::string caminho);
 
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
@@ -41,7 +41,8 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void setTitulo(const std::string &titulo);
     void setFonte(const std::string &fonte);
     void setEscala(const std::string &escala);
-
+    void setGraficos(const std::vector<BarChart> &graficos);
+    std::vector<BarChart> getGraficos();
 
 };
 

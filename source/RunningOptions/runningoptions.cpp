@@ -2,7 +2,9 @@
 #include "../help/help.hpp"
 
 #include <filesystem>
+#include <fstream>
 #include <string>
+#include <vector>
 namespace fs = std::filesystem;
 
 bool RunningOptions::ValidarArgumentoDeTamanho(const std::string &Argumento)
@@ -108,4 +110,95 @@ std::string RunningOptions::getFonte() const{
 
 std::string RunningOptions::getTitulo() const{
     return titulo;
+}
+
+void RunningOptions::Atribuircabecalho(const std::string caminho){
+
+    std::ifstream arv(caminho);
+    if(not arv.is_open())
+    {
+        usage("Problema para abrir o arquivo");
+    }
+    unsigned short int i = 0;
+    std::string linha;
+    while(std::getline(arv, linha) and 3 > i)
+    {
+        switch (i) {
+            case 0 : this->titulo = linha;
+            case 1 : this->escala = linha;
+            case 2 : this->fonte = linha;
+        }
+        i++;
+    }
+    arv.close();
+}
+
+void RunningOptions::LerArquivo(RunningOptions &runner, const std::string caminho){
+    int ComeceALeituraApartir = 3;
+    std::ifstream arquivo(caminho);
+    if(not arquivo.is_open())
+    {
+        usage("Mensagem de erro, não conseguiu abrir o arquivo");
+    }
+
+    std::string linha{};
+    
+    while(std::getline(arquivo, linha) and ComeceALeituraApartir > 0)
+    {
+        ComeceALeituraApartir--;
+    }
+
+    std::vector<BarChart> GraficoGeral; //Lugar onde vou guarda o conjunto de graficos, que por sua vez há um conjunto de barra
+
+    size_t qtd_registro_por_linha{0};
+    while(getline(arquivo, linha))
+    {   
+        if(linha.empty())
+        {
+            continue;
+        }
+        if(linha.find(",") == linha.npos)
+        {
+            qtd_registro_por_linha = stoi(linha);
+        }
+
+        std::string DataRegistro{""};
+        if(qtd_registro_por_linha != 0)
+        {
+            BarChart GraficoAtual;
+            while(getline(arquivo, linha) and qtd_registro_por_linha > 0)
+            {
+                qtd_registro_por_linha--;
+                std::stringstream ss(linha);
+                std::string ano_string{}; //Ano do registro
+                std::string label{}; //etique do registro
+                std::string pula{}; //Só pra pular
+                std::string valor{}; //Valor do registro
+                std::string categoria{}; //Categoria do registro
+        
+                std::getline(ss, ano_string, ','); 
+                DataRegistro = ano_string; //
+                std::getline(ss, label, ',');
+                std::getline(ss, pula, ',');
+                std::getline(ss, valor, ',');
+
+                long int valor_int = std::stoi(valor);
+                std::getline(ss, categoria);
+                BarItem RegistroDaLinha(label,valor_int,categoria);
+                GraficoAtual.addDados(RegistroDaLinha);
+            }
+            GraficoAtual.setData(DataRegistro);
+            GraficoGeral.push_back(GraficoAtual);
+        }
+    }
+
+    runner.setGraficos(GraficoGeral);
+}
+
+void RunningOptions::setGraficos(const std::vector<BarChart> &graficos){
+    this->graficos = graficos;
+}
+
+std::vector<BarChart> RunningOptions::getGraficos(){
+    return graficos;
 }

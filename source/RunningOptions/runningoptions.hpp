@@ -27,8 +27,9 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void Atribuircabecalho(const std::string caminho);
     void LerArquivo(const std::string caminho);
     void ExibirGrafico();
-    void desenharGraficoUnico(BarChart& grafico);
+    void desenharGraficoUnico(BarChart& grafico, std::vector<std::pair<std::string, Color::value_t>>& pares);
     void ResumoDasInformacoes();
+    inline void printColoredBar(const BarItem& item, const Color::value_t color);
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
     }
@@ -44,7 +45,9 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     void setFonte(const std::string &fonte);
     void setEscala(const std::string &escala);
     void setGraficos(const std::vector<BarChart> &graficos);
+    void setCategoriaEcor(const std::vector<std::pair<std::string, Color::value_t>>& pares);
     std::vector<BarChart> getGraficos() const;
+    std::vector<std::pair<std::string, Color::value_t>> associate_colors(std::vector<std::string>& categorias);
 
 };
 

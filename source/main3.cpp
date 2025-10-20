@@ -34,6 +34,7 @@
 #include <cstdlib> // EXIT_SUCCESS
 #include <iostream>
 #include <string>
+#include <algorithm>
 
 //includes de class
 #include "RunningOptions/runningoptions.hpp"
@@ -63,8 +64,21 @@ int main(int argc, char *argv[]){
   runner.LerArquivo("testador.txt");
   runner.ResumoDasInformacoes();
   std::cin.get();
-  
+  std::vector<std::string> categorias;
+  std::vector<BarChart> Graficos = runner.getGraficos(); 
+  for(auto& a : Graficos){
+    for(auto& i : a.getBars())
+    categorias.push_back(i.getCategoria());
+  }
+  std::sort(categorias.begin(), categorias.end());
+  categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());
+  runner.setCategoriaEcor(runner.associate_colors(categorias));
+  //passar os pares para o categoriaEcor
   runner.ExibirGrafico();
+  
+
+  
+  
   
   //o que falta:
   //copiar a indeia de redenrização do exemplo

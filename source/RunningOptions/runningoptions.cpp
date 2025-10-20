@@ -122,6 +122,13 @@ std::string RunningOptions::getTitulo() const{
     return titulo;
 }
 
+std::string RunningOptions::getArquiv0() const{
+    return arquivo;
+}
+std::vector<int> RunningOptions::getConfigurarArquivos(){
+    return configurarArquivo;
+}
+
 void RunningOptions::Atribuircabecalho(const std::string caminho){
 
     std::ifstream arv(caminho);
@@ -159,6 +166,7 @@ void RunningOptions::LerArquivo(const std::string caminho){
     }
 
     std::vector<BarChart> GraficoGeral; //Lugar onde vou guarda o conjunto de graficos, que por sua vez há um conjunto de barra
+    std::vector<int> associador = getConfigurarArquivos();
 
     size_t qtd_registro_por_linha{0};
     while(getline(arquivo, linha))
@@ -185,18 +193,33 @@ void RunningOptions::LerArquivo(const std::string caminho){
                 std::string pula{}; //Só pra pular
                 std::string valor{}; //Valor do registro
                 std::string categoria{}; //Categoria do registro
-        
-                std::getline(ss, ano_string, ','); 
-                DataRegistro = ano_string; //
-                std::getline(ss, label, ',');
-                std::getline(ss, pula, ',');
-                std::getline(ss, valor, ',');
+                int quantidade{};
+
+                for(auto &run : linha){
+                    if(run == ','){
+                        quantidade += 1;
+                    }
+                }
+                std::vector<std::string> colunas{};
+                std::string coluna_temp;
+                while(std::getline(ss,coluna_temp,',')){
+                    colunas.push_back(coluna_temp);
+                }
+                
+                ano_string = colunas[associador[0]];
+                label = colunas[associador[1]];
+                valor = colunas[associador[2]];
+                categoria = colunas[associador[3]];
+
 
                 long int valor_int = std::stoi(valor);
-                std::getline(ss, categoria);
+                //std::getline(ss, categoria);
                 BarItem RegistroDaLinha(label,valor_int,categoria);
                 GraficoAtual.addDados(RegistroDaLinha);
+                DataRegistro = ano_string;
             }
+            //colunas.clear();
+            
             GraficoAtual.setData(DataRegistro);
             GraficoGeral.push_back(GraficoAtual);
         }
@@ -210,6 +233,9 @@ void RunningOptions::setGraficos(const std::vector<BarChart> &graficos){
 }
 void RunningOptions::setCategoriaEcor(const std::vector<std::pair<std::string, Color::value_t>>& pares){
     categoriaEcor = pares;
+}
+void RunningOptions::setConfigurarArquivos(const std::vector<int> &set){
+    configurarArquivo = set;
 }
 
 std::vector<BarChart> RunningOptions::getGraficos() const{
@@ -228,18 +254,46 @@ std::vector<BarChart> RunningOptions::getGraficos() const{
 
 
 //Para evitar que a função seja definida varias vezes
-inline void RunningOptions::printColoredBar(const BarItem& item, const Color::value_t color){
+inline void RunningOptions::printColoredBar(const BarItem& item, unsigned long int valor_maximo, Color::value_t color){
     int maxWidth = 80;
-    int barWidth = (item.getValor() * maxWidth) / 25000; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
+    int barWidth = (item.getValor() * maxWidth) / valor_maximo; //do jeito que está ele evita estouro do grafico e vai modelando a partir do maior valor
     //barWidth = std::min(barWidth, maxWidth);  //evita estouro na largura
     const int largura_nome = 18;
     std::cout << std::left <<  std::setw(largura_nome) <<item.getNome() << "|";
     //std::cout << color;
     std::cout << "\033[" << color << "m";
-    for (int i = 0; i < barWidth; i++) {
+    for (int i = 0; i < barWidth; i++){
         std::cout << "█";
     }
-    std::cout << RESET << " " << item.getValor() << std::endl;
+    std::cout << RESET << " " << item.getValor() << "\033[K" << "\n";
+} 
+//TODO: ver forma melhor de calcular o valor minimo
+inline void RunningOptions::printLinhaReferencia(unsigned long int &valor_maximo, unsigned long int &valor_minimo){
+    int maxWidth{80};
+    const int largura_nome = 18;
+    unsigned long int qtd_referencias = 6;
+    const int espaçamento = maxWidth/qtd_referencias;
+    const int incremento = valor_maximo/qtd_referencias;
+    const int restante = maxWidth%qtd_referencias; //para saber quanto falta para completar a linha
+
+    std::cout << std::string(largura_nome, ' ') << std::left;
+    for(int i = 0; i<qtd_referencias; ++i){
+        std::cout << "+" << std::string(espaçamento-1, '-');
+    }
+    //std::cout << "\n" << "+" << std::string(maxWidth - 2, '-') << ">" << "\n"; //linha
+    std::cout << std::string(restante-1,'-') << ">" << "\n";
+    std::cout << std::string(largura_nome, ' ') << std::left;
+
+    for (int i = 0; i < qtd_referencias; i++) {
+        unsigned long int valor_referencia = incremento * i;
+        std::cout << std::setw(espaçamento) << valor_referencia;
+    }
+    int last_label_width = espaçamento + restante;
+    std::cout << std::setw(last_label_width) << valor_maximo;
+    std::cout << "\n";
+    
+
+
 }
 
 void RunningOptions::ExibirGrafico(){
@@ -252,7 +306,7 @@ void RunningOptions::ExibirGrafico(){
     //std::system("clear"); //para limpar o terminal
     std::cout << "\033[J\033[1;1H"; //Sugestão da IA, \033 iniciar o comando ascii, [J apaga da posição atual até o final da tela, e [1;1H posicional o curso para a linha 1 coluna 1
     desenharGraficoUnico(*first,categoriaEcor);
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000 / get_qtd_frames()));    
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000 / get_qtd_frames()));  //nao entendi pq divide
     first++;
   }
 }
@@ -268,42 +322,58 @@ void RunningOptions::desenharGraficoUnico(BarChart& grafico, std::vector<std::pa
     std::cout << std::setw(getTitulo().size() + 20) << getTitulo() << " " << "\n";
     std::cout << std::setw(getTitulo().size()) << "Ano da análise: " << grafico.getData() << " " << "\n";
     std::cout << std::string(100, '=') << "\n\n";
-    
 
 
-
-
-
-
-
-
-
+    unsigned long int valor_maximo = 0;
+    unsigned long int valor_minimo = 1000000;
     //Meio
     int qtd = get_qtd_barras(); //tamanho digitado pelo usuario
     for(int i = 0; i < dados.size() and i < qtd; i++){
         Color::value_t color = Color::WHITE;
         int run = 0;
         BarItem k = dados[i];
-            for(auto& par : pares){
-                if(k.getCategoria() == par.first){
-                    color = par.second; //a cor é o segundo elemento do par
-                }
 
+        for(auto& r : dados){
+            if(r.getValor() > valor_maximo){
+                valor_maximo = r.getValor(); //busca pelo maior valor do conjunto de dados atual
+                                            //é impotante para exibição correta do gráfico
             }
-        printColoredBar(dados[i], color);
+
+        }
+        for(auto& r : dados){
+            if(r.getValor() < valor_minimo){
+                valor_minimo = r.getValor(); //busca pelo menor valor do conjunto de dados atual
+                                            //é impotante para exibição da linha inferior com a noção de tamanho
+            }
+
+        }
+
+        for(auto& par : pares){
+            if(k.getCategoria() == par.first){
+                color = par.second; //a cor é o segundo elemento do par
+            }
+
+        }
+        printColoredBar(dados[i],valor_maximo, color);
         std::cout << "\n";
+        
     }
+    printLinhaReferencia(valor_maximo, valor_minimo);
+    
+    //std::cout << "\n";
+    //barra inferior com norte do tamanho:
+
+
+    // Rodape
+    std::cout << "\n" << std::string(100, '-') << "\n";
+    std::cout << "Fonte: " << getFonte() << "\n\n";
     for(auto& i : pares){
         //std::cout << "\n";
         std::cout  << " " << "\033[" << i.second << "m";
         std::cout << "█" << " : ";
         std::cout << i.first << " "; 
     }
-    //std::cout << "\n";
     std::cout << RESET << " " << "\n";
-    // Rodape
-    std::cout << "\n" << std::string(100, '-') << "\n";
-    std::cout << "Fonte: " << getFonte() << "\n";
 }
 
 void RunningOptions::ResumoDasInformacoes()

@@ -8,7 +8,7 @@ std::string BarItem::getNome() const {
     return nome;
 }
 
-long int BarItem::getValor() const {
+unsigned long int BarItem::getValor() const {
     return valor;
 }
 

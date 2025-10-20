@@ -58,10 +58,13 @@ class AnimationController{};
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
   //Teste da validação dos argumentos:
+  std::vector<int> formatacao_arquivo{0,1,3,4};
   RunningOptions runner;
+  runner.setConfigurarArquivos(formatacao_arquivo);
   runner.validar_argumentos(argc, argv);
-  runner.Atribuircabecalho("testador.txt"); //Titulo, fonte, escala
-  runner.LerArquivo("testador.txt");
+  runner.Atribuircabecalho(runner.getArquiv0()); //Titulo, fonte, escala
+  //runner.setConfigurarArquivos(formatacao_arquivo);
+  runner.LerArquivo(runner.getArquiv0());
   runner.ResumoDasInformacoes();
   std::cin.get();
   std::vector<std::string> categorias;

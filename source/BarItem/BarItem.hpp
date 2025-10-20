@@ -6,7 +6,7 @@
 class BarItem {
 private:
     std::string nome{""};
-    long int valor{};
+    unsigned long int valor{};
     std::string categoria{};
 
 public:
@@ -14,7 +14,7 @@ public:
     BarItem(const std::string& n, long int v, const std::string& c);
     
     std::string getNome() const;
-    long int getValor() const;
+    unsigned long int getValor() const;
     std::string getCategoria() const;
     
 };

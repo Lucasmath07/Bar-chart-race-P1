@@ -58,7 +58,10 @@ class AnimationController{};
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
   //Teste da validação dos argumentos:
-  std::vector<int> formatacao_arquivo{0,1,3,4};
+  std::vector<int> formatacao_arquivo{0,1,3,4}; //o primeiro indice sempre é para o ano
+                                                //o segundo indice sempre é para o nome
+                                                //o terceiro indice sempre é para o valor
+                                                //o quarto indice sempre é para a categoria
   RunningOptions runner;
   runner.setConfigurarArquivos(formatacao_arquivo);
   runner.validar_argumentos(argc, argv);

@@ -393,6 +393,10 @@ std::vector<std::pair<std::string, Color::value_t>> RunningOptions::associate_co
     int i = 0;
     for(std::string a : categorias){
         //std::make_pair(a, Color::color_list[i]);
+        if(Color::color_list.size() == i)
+        {
+            i = 0;
+        }
         pares.push_back({a, Color::color_list[i]});
         ++i;
     }

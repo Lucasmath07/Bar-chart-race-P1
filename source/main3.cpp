@@ -35,9 +35,16 @@
 #include <iostream>
 #include <string>
 #include <algorithm>
+#include "ValidarArgumentos/validarArgumentos.hpp"
+#include "Renderizar/Renderizar.hpp"
+#include "LeitorDeDados/leitorDeDados.hpp"
+#include "Funcoes/funcoes.hpp"
+#include "help/help.hpp"
+#include "BarItem/BarItem.hpp"
+#include "BarChart/BarChart.hpp"
 
 //includes de class
-#include "RunningOptions/runningoptions.hpp"
+//#include "RunningOptions/runningoptions.hpp"
 
 class AnimationManager{
 public:
@@ -58,29 +65,51 @@ class AnimationController{};
 int main(int argc, char *argv[]){
   //AnimationController animation; //classe
   //Teste da validação dos argumentos:
+  validarArgumentos validador;
+  validador.validar(argc, argv);
+
+  leitorDeDados leitor;
   std::vector<int> formatacao_arquivo{0,1,3,4}; //o primeiro indice sempre é para o ano
                                                 //o segundo indice sempre é para o nome
                                                 //o terceiro indice sempre é para o valor
                                                 //o quarto indice sempre é para a categoria
-  RunningOptions runner;
-  runner.setConfigurarArquivos(formatacao_arquivo);
-  runner.validar_argumentos(argc, argv);
-  runner.Atribuircabecalho(runner.getArquiv0()); //Titulo, fonte, escala
-  //runner.setConfigurarArquivos(formatacao_arquivo);
-  runner.LerArquivo(runner.getArquiv0());
-  runner.ResumoDasInformacoes();
+  leitor.setConfigurarArquivos(formatacao_arquivo);
+
+  leitor.Atribuircabecalho(validador.getArquivo());
+  leitor.LerArquivo(validador.getArquivo());
+
+  Renderizar renderizador;
+
+  int barras = validador.getQtdBarras();
+  int frames = validador.getQtdFrames();
+  renderizador.set_qtd_barras(barras);
+  renderizador.set_qtd_frames(frames);
+
+  renderizador.setTitulo(leitor.getTitulo());
+  renderizador.setFonte(leitor.getFonte());
+  renderizador.setEscala(leitor.getEscala());
+  renderizador.setGraficos(leitor.getGraficos());
+
+
+  
   std::cin.get();
+
   std::vector<std::string> categorias;
-  std::vector<BarChart> Graficos = runner.getGraficos(); 
+  std::vector<BarChart> Graficos = leitor.getGraficos(); 
   for(auto& a : Graficos){
     for(auto& i : a.getBars())
     categorias.push_back(i.getCategoria());
   }
   std::sort(categorias.begin(), categorias.end());
   categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());
-  runner.setCategoriaEcor(runner.associate_colors(categorias));
+
+  auto paresDeCores = renderizador. associarColors(categorias);
+  renderizador.setCategoriaEcor(paresDeCores);
   //passar os pares para o categoriaEcor
-  runner.ExibirGrafico();
+  ResumoDasInformacoes(validador, leitor);
+  std::cin.get();
+
+  renderizador.exibirGrafico();
   
 
   

@@ -14,24 +14,19 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     unsigned short int qtd_barras{5};
     unsigned short int qtd_frames{24};
     std::string arquivo{};
-    std::string titulo{}; //Titulo do grafico
-    std::string fonte{}; //fonte do grafico
-    std::string escala{}; //escala do grafico
-    std::vector<BarChart> graficos; //Conjunto de grafico para exibi na tela
+   
+    //std::string escala{}; //escala do grafico
+    
     std::vector<int> configurarArquivo;
     std::vector<std::pair<std::string, Color::value_t>> categoriaEcor; //Aqui vou guarda as categorias, e fazer a associação a uma cor
 
   public:
-    bool ValidarArgumentoDeTamanho(const std::string &Argumento);
-    void validar_argumentos(int argc, char *argv[]);
-    bool validar_arquivos(std::string& possivel_arquivo);
-    void Atribuircabecalho(const std::string caminho);
-    void LerArquivo(const std::string caminho);
-    void ExibirGrafico();
-    void desenharGraficoUnico(BarChart& grafico, std::vector<std::pair<std::string, Color::value_t>>& pares);
+    
+  
+  
+   
     void ResumoDasInformacoes();
-    inline void printColoredBar(const BarItem& item,unsigned long int valor_maximo, const Color::value_t color);
-    inline void printLinhaReferencia(unsigned long int &valor_maximo, unsigned long int &valor_minimo);
+    
     inline unsigned short int get_qtd_barras(){
       return qtd_barras;
     }
@@ -54,6 +49,10 @@ class RunningOptions{ //antes analisar se tudo isso não deveria estar no metodo
     std::vector<int> getConfigurarArquivos();
     std::vector<BarChart> getGraficos() const;
     std::vector<std::pair<std::string, Color::value_t>> associate_colors(std::vector<std::string>& categorias);
+
+    void setQtdBarras(int n);
+    void setQtdFrames(int n);
+    void setArquivo(const std::string& path);
 
 };
 

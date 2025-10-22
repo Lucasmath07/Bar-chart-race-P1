@@ -1,8 +1,5 @@
 #include "validarArgumentos.hpp"
-#include <iostream>
-#include <cstdlib>
-#include <cctype>
-#include "../help/help.hpp"
+
 
 namespace fs = std::filesystem;
 

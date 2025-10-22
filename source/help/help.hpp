@@ -13,7 +13,6 @@
  * @param Msg Mensagem de erro opcional a ser exibida antes da ajuda
  * 
  * @note A função sempre termina a execução do programa após exibir a ajuda
- * @see RunningOpt
  */
 void usage(std::string_view Msg = "");
 

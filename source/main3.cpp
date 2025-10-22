@@ -82,8 +82,8 @@ int main(int argc, char *argv[]){
 
   int barras = validador.getQtdBarras();
   int frames = validador.getQtdFrames();
-  renderizador.set_qtd_barras(barras);
-  renderizador.set_qtd_frames(frames);
+  renderizador.setQtdBarras(barras);
+  renderizador.setQtdFrames(frames);
 
   renderizador.setTitulo(leitor.getTitulo());
   renderizador.setFonte(leitor.getFonte());
@@ -103,7 +103,7 @@ int main(int argc, char *argv[]){
   std::sort(categorias.begin(), categorias.end());
   categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());
 
-  auto paresDeCores = renderizador. associarColors(categorias);
+  auto paresDeCores = renderizador.associarColors(categorias);
   renderizador.setCategoriaEcor(paresDeCores);
   //passar os pares para o categoriaEcor
   ResumoDasInformacoes(validador, leitor);

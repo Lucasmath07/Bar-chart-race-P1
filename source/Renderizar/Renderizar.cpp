@@ -56,7 +56,7 @@ void Renderizar::exibirGrafico(){
     //std::system("clear"); //para limpar o terminal
     std::cout << "\033[J\033[1;1H"; //Sugestão da IA, \033 iniciar o comando ascii, [J apaga da posição atual até o final da tela, e [1;1H posicional o curso para a linha 1 coluna 1
     desenharGraficoUnico(*first,categoriaEcor);
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000 / get_qtd_frames()));  //nao entendi pq divide
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000 / getQtdFrames()));  //nao entendi pq divide
     first++;
   }
 }
@@ -77,7 +77,7 @@ void Renderizar::desenharGraficoUnico(BarChart& grafico, std::vector<std::pair<s
     unsigned long int valor_maximo = 0;
     unsigned long int valor_minimo = 1000000;
     //Meio
-    int qtd = get_qtd_barras(); //tamanho digitado pelo usuario
+    int qtd = getQtdBarras(); //tamanho digitado pelo usuario
     for(int i = 0; i < dados.size() and i < qtd; i++){
         Color::value_t color = Color::WHITE;
         int run = 0;
@@ -149,16 +149,16 @@ std::string Renderizar::getFonte() const{
 std::string Renderizar::getTitulo() const{
     return titulo;
 }
-int Renderizar::get_qtd_barras() const{
+int Renderizar::getQtdBarras() const{
     return qtd_barras;
 }
-void Renderizar::set_qtd_barras(int &n){
+void Renderizar::setQtdBarras(int &n){
     qtd_barras = n;
 }
-void Renderizar::set_qtd_frames(int &n){
+void Renderizar::setQtdFrames(int &n){
     qtd_frames = n;
 }
-int Renderizar::get_qtd_frames() const{
+int Renderizar::getQtdFrames() const{
     return qtd_frames;
 }
 void Renderizar::setGraficos(const std::vector<BarChart> &graficos){

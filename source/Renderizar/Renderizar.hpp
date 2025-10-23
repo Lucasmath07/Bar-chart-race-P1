@@ -4,14 +4,8 @@
 #include "../BarChart/BarChart.hpp"
 #include "../BarItem/BarItem.hpp"
 #include "../libs/text_color.h"
-#include <iostream>
-#include <iomanip>
 #include <vector>
-#include <chrono>
 #include <string>
-#include "../ValidarArgumentos/validarArgumentos.hpp"
-#include "../LeitorDeDados/leitorDeDados.hpp"
-#include <thread>
 //#include "../RunningOptions/runningoptions.hpp"
 
 #define RESET   "\033[0m"

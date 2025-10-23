@@ -1,8 +1,10 @@
 
 
 #include "Renderizar.hpp"
-
-
+#include <iomanip>
+#include <iostream>
+#include <thread>
+#include <chrono>
 
 inline void Renderizar::printColoredBar(const BarItem& item, unsigned long int valor_maximo, Color::value_t color){
     int maxWidth = 80;
@@ -21,20 +23,20 @@ inline void Renderizar::printColoredBar(const BarItem& item, unsigned long int v
 inline void Renderizar::printLinhaReferencia(unsigned long int &valor_maximo, unsigned long int &valor_minimo){
     int maxWidth{80};
     const int largura_nome = 18;
-    unsigned long int qtd_referencias = 6;
+    unsigned short int qtd_referencias = 6;
     const int espaçamento = maxWidth/qtd_referencias;
     const int incremento = valor_maximo/qtd_referencias;
     const int restante = maxWidth%qtd_referencias; //para saber quanto falta para completar a linha
 
     std::cout << std::string(largura_nome, ' ') << std::left;
-    for(int i = 0; i<qtd_referencias; ++i){
+    for(unsigned short int i = 0; i<qtd_referencias; ++i){
         std::cout << "+" << std::string(espaçamento-1, '-');
     }
     //std::cout << "\n" << "+" << std::string(maxWidth - 2, '-') << ">" << "\n"; //linha
     std::cout << std::string(restante-1,'-') << ">" << "\n";
     std::cout << std::string(largura_nome, ' ') << std::left;
 
-    for (int i = 0; i < qtd_referencias; i++) {
+    for (unsigned short int i = 0; i < qtd_referencias; i++) {
         unsigned long int valor_referencia = incremento * i;
         std::cout << std::setw(espaçamento) << valor_referencia;
     }
@@ -77,10 +79,10 @@ void Renderizar::desenharGraficoUnico(BarChart& grafico, std::vector<std::pair<s
     unsigned long int valor_maximo = 0;
     unsigned long int valor_minimo = 1000000;
     //Meio
-    int qtd = getQtdBarras(); //tamanho digitado pelo usuario
-    for(int i = 0; i < dados.size() and i < qtd; i++){
+    unsigned long qtd = getQtdBarras(); //tamanho digitado pelo usuario
+    for(unsigned long i = 0; i < dados.size() and i < qtd; i++){
         Color::value_t color = Color::WHITE;
-        int run = 0;
+        //int run = 0;
         BarItem k = dados[i];
 
         for(auto& r : dados){
@@ -169,7 +171,7 @@ void Renderizar::setCategoriaEcor(const std::vector<std::pair<std::string, Color
 }
 std::vector<std::pair<std::string, Color::value_t>> Renderizar::associarColors(std::vector<std::string>& categorias){
     std::vector<std::pair<std::string, Color::value_t>> pares;
-    int i = 0;
+    unsigned long i = 0;
     for(std::string a : categorias){
         if(Color::color_list.size() == i){
             i = 0;

@@ -39,7 +39,7 @@ void leitorDeDados::LerArquivo(const std::string& caminho){
     std::vector<BarChart> GraficoGeral; //Lugar onde vou guarda o conjunto de graficos, que por sua vez há um conjunto de barra
     std::vector<int> associador = getConfigurarArquivos();
 
-    size_t qtd_registro_por_linha{0};
+    size_t qtdRegistroPorLinha{0};
     while(getline(arquivo, linha))
     {   
         if(linha.empty())
@@ -48,16 +48,16 @@ void leitorDeDados::LerArquivo(const std::string& caminho){
         }
         if(linha.find(",") == linha.npos)
         {
-            qtd_registro_por_linha = stoi(linha);
+            qtdRegistroPorLinha = stoi(linha);
         }
 
         std::string DataRegistro{""};
-        if(qtd_registro_por_linha != 0)
+        if(qtdRegistroPorLinha != 0)
         {
             BarChart GraficoAtual;
-            while(getline(arquivo, linha) and qtd_registro_por_linha > 0)
+            while(getline(arquivo, linha) and qtdRegistroPorLinha > 0)
             {
-                qtd_registro_por_linha--;
+                qtdRegistroPorLinha--;
                 std::stringstream ss(linha);
                 std::string ano_string{}; //Ano do registro
                 std::string label{}; //etique do registro
@@ -84,6 +84,7 @@ void leitorDeDados::LerArquivo(const std::string& caminho){
 
 
                 long int valor_int = std::stoi(valor);
+                
                 //std::getline(ss, categoria);
                 BarItem RegistroDaLinha(label,valor_int,categoria);
                 GraficoAtual.addDados(RegistroDaLinha);

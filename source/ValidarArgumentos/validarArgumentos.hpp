@@ -15,8 +15,8 @@
  */
 class validarArgumentos{
     private:
-    int qtd_barras{5};
-    int qtd_frames{24};
+    int qtd_barras{0};
+    int qtd_frames{0};
     std::string arquivo;
     /**
      * @brief Valida se um argumento de string contém apenas dígitos.

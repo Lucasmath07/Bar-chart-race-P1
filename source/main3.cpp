@@ -42,6 +42,8 @@
 #include "help/help.hpp"
 #include "BarItem/BarItem.hpp"
 #include "BarChart/BarChart.hpp"
+#include "Configuracao/configuracao.hpp"
+
 
 //includes de class
 //#include "RunningOptions/runningoptions.hpp"
@@ -67,23 +69,31 @@ int main(int argc, char *argv[]){
   //Teste da validação dos argumentos:
   validarArgumentos validador;
   validador.validar(argc, argv);
+  
+  Configuracao config;
+  config.carregar("../config.ini");
 
 
   
   leitorDeDados leitor;
-  std::vector<int> formatacao_arquivo{0,1,3,4}; //o primeiro indice sempre é para o ano
-                                                //o segundo indice sempre é para o nome
-                                                //o terceiro indice sempre é para o valor
-                                                //o quarto indice sempre é para a categoria
-  leitor.setConfigurarArquivos(formatacao_arquivo);
+  
+  leitor.setConfigurarArquivos(config.getColunas());
 
   leitor.Atribuircabecalho(validador.getArquivo());
   leitor.LerArquivo(validador.getArquivo());
 
   Renderizar renderizador;
 
-  int barras = validador.getQtdBarras();
-  int frames = validador.getQtdFrames();
+  int barras = config.getBarras(); //passa primeiro o default
+  int frames = config.getFrames();
+
+  //após a leitura da linha de comando, faz a comparação caso o usuário tenha usado -b e -f
+  if(validador.getQtdBarras() > 0){
+    barras = validador.getQtdBarras();
+  }
+  if(validador.getQtdFrames() > 0){
+    barras = validador.getQtdFrames();
+  }
   renderizador.setQtdBarras(barras);
   renderizador.setQtdFrames(frames);
 
@@ -94,7 +104,7 @@ int main(int argc, char *argv[]){
 
 
   
-  std::cin.get();
+  //std::cin.get();
 
   std::vector<std::string> categorias;
   std::vector<BarChart> Graficos = leitor.getGraficos(); 

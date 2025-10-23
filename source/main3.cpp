@@ -68,6 +68,8 @@ int main(int argc, char *argv[]){
   validarArgumentos validador;
   validador.validar(argc, argv);
 
+
+  
   leitorDeDados leitor;
   std::vector<int> formatacao_arquivo{0,1,3,4}; //o primeiro indice sempre é para o ano
                                                 //o segundo indice sempre é para o nome

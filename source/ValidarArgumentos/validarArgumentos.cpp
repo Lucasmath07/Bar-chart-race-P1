@@ -92,3 +92,9 @@ int validarArgumentos::getQtdFrames() const{
 std::string validarArgumentos::getArquivo() const{
     return arquivo; 
 }
+void validarArgumentos::setQtdBarras(int &n){
+    qtdBarras = n;
+}
+void validarArgumentos::setQtdFrames(int &n){
+    qtdFrames = n;
+}

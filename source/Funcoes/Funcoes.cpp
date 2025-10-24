@@ -9,9 +9,9 @@
 
 void ResumoDasInformacoes(validarArgumentos& validador, leitorDeDados& leitor, std::vector<std::string> &categorias){
     std::cout << "Lendo o arquivo: " << validador.getArquivo()  << "\n";
-    std::cout << "Processando informações do arquivo" << "\n";
-    std::cout << "Nós temos" << leitor.getGraficos().size() << " graficos, cada um com " << validador.getQtdBarras() << " barras" << "\n";
-    std::cout << "Velocidade da animação " << validador.getQtdFrames() << "\n";
+    std::cout << "Processando informações do arquivo..." << "\n";
+    std::cout << "Nós temos " << leitor.getGraficos().size() << " graficos, cada um com " << validador.getQtdBarras() << " barras" << "\n";
+    std::cout << "Velocidade da animação: " << validador.getQtdFrames() << "\n";
     std::cout << "Titulo da análise: " << leitor.getTitulo() << "\n";
     std::cout << "Fonte: " << leitor.getFonte() << "\n";
     std::cout << "Nomes das categorias: ";

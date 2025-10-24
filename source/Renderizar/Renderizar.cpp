@@ -153,16 +153,16 @@ std::string Renderizar::getTitulo() const{
     return titulo;
 }
 int Renderizar::getQtdBarras() const{
-    return qtd_barras;
+    return qtdBarras;
 }
 void Renderizar::setQtdBarras(int &n){
-    qtd_barras = n;
+    qtdBarras = n;
 }
 void Renderizar::setQtdFrames(int &n){
-    qtd_frames = n;
+    qtdFrames = n;
 }
 int Renderizar::getQtdFrames() const{
-    return qtd_frames;
+    return qtdFrames;
 }
 void Renderizar::setGraficos(const std::vector<BarChart> &graficos){
     this->graficos = graficos;

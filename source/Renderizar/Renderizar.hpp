@@ -28,8 +28,8 @@ class Renderizar{
         std::string fonte;
         std::string escala;
         std::string titulo;
-        int qtd_barras{};
-        int qtd_frames{};
+        int qtdBarras{};
+        int qtdFrames{};
         
     public: 
     /**
@@ -41,17 +41,17 @@ class Renderizar{
     /**
      * @brief Imprime  uma única barra colorida.
      * @param item O obejeto BarItem a ser impresso.
-     * @param valor_maximo O maior valor do gráfico atual.
-     * @param valor_minimo O menor valor do gráfico atual.
+     * @param valorMaximo O maior valor do gráfico atual.
+     * @param valorMinimo O menor valor do gráfico atual.
      * @param color O valor da cor a ser usada.
      */
-    inline void printColoredBar(const BarItem& item, unsigned long int valor_maximo, Color::value_t color);
+    inline void printColoredBar(const BarItem& item, unsigned long int valorMaximo, Color::value_t color);
     /*
      * @brief Imprime a linha e referencia no eixo X com escala de valores.
-     * @param valor_maximo O maior valor do gráfico atual.
-     * @param valor_minimo O menor valor do gráfico atual.
+     * @param valorMaximo O maior valor do gráfico atual.
+     * @param valorMinimo O menor valor do gráfico atual.
      */
-    inline void printLinhaReferencia(unsigned long int &valor_maximo, unsigned long int &valor_minimo);
+    inline void printLinhaReferencia(unsigned long int &valorMaximo, unsigned long int &valorMinimo);
      /**
      * @brief Desenha um único quadro (frame) da animação no console (um único gráfico), cabeçalho, barras e rodapé.
      * @param grafico O objeto BarChart contendo os dados do quadro atual.

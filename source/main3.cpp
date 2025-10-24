@@ -81,11 +81,17 @@ int main(int argc, char *argv[]){
   int frames = config.getFrames();
 
   //após a leitura da linha de comando, faz a comparação caso o usuário tenha usado -b e -f
+  //se o usuário não passar esses argumentos o validador recebe o valor padrão
   if(validador.getQtdBarras() > 0){
     barras = validador.getQtdBarras();
+  } else{
+    validador.setQtdBarras(barras);
   }
+  
   if(validador.getQtdFrames() > 0){
     frames = validador.getQtdFrames();
+  } else{
+    validador.setQtdFrames(frames);
   }
   renderizador.setQtdBarras(barras);
   renderizador.setQtdFrames(frames);

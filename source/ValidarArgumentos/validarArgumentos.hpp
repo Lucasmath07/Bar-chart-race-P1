@@ -56,6 +56,16 @@ class validarArgumentos{
      * @return O caminho do arquivo.
      */
     std::string getArquivo() const;
+    /**
+     * @brief Define a quantidade de barras.
+     * @param n Quantidade de barras.
+     */
+    void setQtdBarras(int &n);
+    /**
+     * @brief Define a quantidade de frames.
+     * @param n Quantidade de frames.
+     */
+    void setQtdFrames(int &n);
     
 };
 #endif

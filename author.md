@@ -15,6 +15,8 @@ Foma da escala do Eixo X: A escala do eixo X foi implementada para escalar com b
 
 Tratamento de arquivos com variação no número de registros: Ao rodar o programa em arquivos com variações no número de registros, como o game-of-throne.txt, ocorrem alguns erros de exibição.
 
+Tivemos problemas para encontrar uma maneira de 'limpa' o terminal a cada interação, usar o system(clear), não é legal, pois você esta executando um comando que é invasivo, e o usuario não quer que você faça procedimento sem a autorização dele. Usando os caracteres de escape da ascii para limpa o terminal e reposicional o curso. usamos os caracteres de espace da ascii para pintar o grafico.
+
 # Grading
 
 

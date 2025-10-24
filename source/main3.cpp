@@ -107,6 +107,7 @@ int main(int argc, char *argv[]){
     for(auto& i : a.getBars())
     categorias.push_back(i.getCategoria());
   }
+  
   std::sort(categorias.begin(), categorias.end()); //ordena as categorias
   categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());//exlui as categorias repetidas
 

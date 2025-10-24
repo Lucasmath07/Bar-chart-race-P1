@@ -52,10 +52,9 @@ void Renderizar::exibirGrafico(){
 
   auto first = this->graficos.begin(); //função begin para retornar o pointer para o primeiro barchart, o this para dizer que é o grafico do obj que chamou a função
   auto last = this->graficos.end(); //investigar this->
-  std::system("clear"); // não é uma boa pratica, mas não encontrei nenhum outro jeito
+  std::cout << "\033[J\033[1;1H";
   while(first != last)
   {
-    //std::system("clear"); //para limpar o terminal
     std::cout << "\033[J\033[1;1H"; //Sugestão da IA, \033 iniciar o comando ascii, [J apaga da posição atual até o final da tela, e [1;1H posicional o curso para a linha 1 coluna 1
     desenharGraficoUnico(*first,categoriaEcor);
     std::this_thread::sleep_for(std::chrono::milliseconds(1000 / getQtdFrames()));  //nao entendi pq divide

@@ -7,6 +7,6 @@
  * @param validador Objeto validarArgumentos com dados dos argumentos de linha de comando.
  * @param leitor Objeto leitorDeDados com os dados do arquivo lido.
  */
-void ResumoDasInformacoes(validarArgumentos& validador, leitorDeDados& leitor);
+void ResumoDasInformacoes(validarArgumentos& validador, leitorDeDados& leitor, std::vector<std::string> &categorias);
 
 #endif

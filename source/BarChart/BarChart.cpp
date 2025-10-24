@@ -4,7 +4,7 @@
 
 // Construtor
 BarChart::BarChart(std::string ano) 
-    : data{ano}, qtd_total_barras(0){}
+    : data(ano), qtd_total_barras(0){}
 
 void BarChart::addDados(BarItem& item) {
     bars.push_back(item);

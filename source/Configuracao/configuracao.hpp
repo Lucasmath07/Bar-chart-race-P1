@@ -1,11 +1,9 @@
 #ifndef CONFIGURACAO_HPP
 #define CONFIGURACAO_HPP
 
-#include <iostream>
 #include <vector>
-#include <fstream>
 #include <string>
-#include <sstream>
+
 /**
  * @brief Classe responsavel por configurar a leitura do arquivo e a animação.
  */

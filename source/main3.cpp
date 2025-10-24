@@ -32,14 +32,12 @@
 
 #include <cstdio>
 #include <cstdlib> // EXIT_SUCCESS
-#include <iostream>
 #include <string>
 #include <algorithm>
 #include "ValidarArgumentos/validarArgumentos.hpp"
 #include "Renderizar/Renderizar.hpp"
 #include "LeitorDeDados/leitorDeDados.hpp"
 #include "Funcoes/funcoes.hpp"
-#include "help/help.hpp"
 #include "BarItem/BarItem.hpp"
 #include "BarChart/BarChart.hpp"
 #include "Configuracao/configuracao.hpp"
@@ -72,13 +70,8 @@ int main(int argc, char *argv[]){
   
   Configuracao config;
   config.carregar("../config.ini");
-
-
-  
   leitorDeDados leitor;
-  
   leitor.setConfigurarArquivos(config.getColunas());
-
   leitor.Atribuircabecalho(validador.getArquivo());
   leitor.LerArquivo(validador.getArquivo());
 
@@ -102,10 +95,6 @@ int main(int argc, char *argv[]){
   renderizador.setEscala(leitor.getEscala());
   renderizador.setGraficos(leitor.getGraficos());
 
-
-  
-  //std::cin.get();
-
   std::vector<std::string> categorias;
   std::vector<BarChart> Graficos = leitor.getGraficos(); 
   for(auto& a : Graficos){
@@ -118,17 +107,9 @@ int main(int argc, char *argv[]){
   auto paresDeCores = renderizador.associarColors(categorias);
   renderizador.setCategoriaEcor(paresDeCores);
   //passar os pares para o categoriaEcor
-  ResumoDasInformacoes(validador, leitor);
-  std::cin.get();
+  ResumoDasInformacoes(validador, leitor, categorias);
 
   renderizador.exibirGrafico();
   
-
-  
-  
-  
-  //o que falta:
-  //copiar a indeia de redenrização do exemplo
-  //adpatar a função printColoredBar pa receber um BarItem
   return EXIT_SUCCESS;
 }

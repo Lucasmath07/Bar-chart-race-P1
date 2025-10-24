@@ -15,8 +15,8 @@
  */
 class validarArgumentos{
     private:
-    int qtd_barras{0};
-    int qtd_frames{0};
+    int qtdBarras{0};
+    int qtdFrames{0};
     std::string arquivo;
     /**
      * @brief Valida se um argumento de string contém apenas dígitos.
@@ -26,10 +26,10 @@ class validarArgumentos{
     bool ValidarArgumentoDeTamanho(const std::string &Argumento);
     /**
      * @brief Valida se o caminho do arquivo fornecido existe e é um arquivo regular.
-     * @param possivel_arquivo O caminho do arquivo a ser verificado.
+     * @param possivelArquivo O caminho do arquivo a ser verificado.
      * @return true se o arquivo for válido, false caso contrário (chama usage() em caso de falha).
      */
-    bool validarArquivos(std::string &possivel_arquivo);
+    bool validarArquivos(std::string &possivelArquivo);
     
 
     public:

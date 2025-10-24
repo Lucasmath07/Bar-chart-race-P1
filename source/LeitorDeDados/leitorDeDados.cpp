@@ -2,7 +2,7 @@
 
 void leitorDeDados::Atribuircabecalho(const std::string& caminho){
 
-    std::ifstream arv(caminho);
+    std::ifstream arv(caminho); //abre o arquivo
     if(not arv.is_open())
     {
         usage("Problema para abrir o arquivo");
@@ -11,7 +11,7 @@ void leitorDeDados::Atribuircabecalho(const std::string& caminho){
     std::string linha;
     while(std::getline(arv, linha) and 3 > i)
     {
-        switch (i) {
+        switch (i) { //passa as três primieras linhas como cabeçalho
             case 0 : this->titulo = linha; break;
             case 1 : this->escala = linha; break;
             case 2 : this->fonte = linha; break;
@@ -22,7 +22,7 @@ void leitorDeDados::Atribuircabecalho(const std::string& caminho){
 }
 
 void leitorDeDados::LerArquivo(const std::string& caminho){
-    int ComeceALeituraApartir = 3;
+    int ComeceALeituraApartir = 3; //Depois de já ter lido as primeiras linhas no atribuiCabecalho
     std::ifstream arquivo(caminho);
     if(not arquivo.is_open())
     {
@@ -64,20 +64,14 @@ void leitorDeDados::LerArquivo(const std::string& caminho){
                 std::string pula{}; //Só pra pular
                 std::string valor{}; //Valor do registro
                 std::string categoria{}; //Categoria do registro
-                int quantidade{};
-
-                for(auto &run : linha){
-                    if(run == ','){
-                        quantidade += 1;
-                    }
-                }
+            
                 std::vector<std::string> colunas{};
                 std::string coluna_temp;
-                while(std::getline(ss,coluna_temp,',')){
+                while(std::getline(ss,coluna_temp,',')){ //guarda todas as palavras da linha em um vetor
                     colunas.push_back(coluna_temp);
                 }
-                
-                ano_string = colunas[associador[0]];
+                //associa as colunas corretas do arquico aos dados
+                ano_string = colunas[associador[0]]; 
                 label = colunas[associador[1]];
                 valor = colunas[associador[2]];
                 categoria = colunas[associador[3]];

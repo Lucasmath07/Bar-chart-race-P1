@@ -85,7 +85,7 @@ int main(int argc, char *argv[]){
     barras = validador.getQtdBarras();
   }
   if(validador.getQtdFrames() > 0){
-    barras = validador.getQtdFrames();
+    frames = validador.getQtdFrames();
   }
   renderizador.setQtdBarras(barras);
   renderizador.setQtdFrames(frames);
@@ -97,12 +97,12 @@ int main(int argc, char *argv[]){
 
   std::vector<std::string> categorias;
   std::vector<BarChart> Graficos = leitor.getGraficos(); 
-  for(auto& a : Graficos){
+  for(auto& a : Graficos){ //Guarda todas as categorias
     for(auto& i : a.getBars())
     categorias.push_back(i.getCategoria());
   }
-  std::sort(categorias.begin(), categorias.end());
-  categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());
+  std::sort(categorias.begin(), categorias.end()); //ordena as categorias
+  categorias.erase(std::unique(categorias.begin(),categorias.end()), categorias.end());//exlui as categorias repetidas
 
   auto paresDeCores = renderizador.associarColors(categorias);
   renderizador.setCategoriaEcor(paresDeCores);

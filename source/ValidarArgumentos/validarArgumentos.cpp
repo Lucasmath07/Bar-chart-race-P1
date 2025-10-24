@@ -4,7 +4,7 @@
 namespace fs = std::filesystem;
 
 
-bool validarArgumentos::ValidarArgumentoDeTamanho(const std::string &Argumento)
+bool validarArgumentos::ValidarArgumentoDeTamanho(const std::string &Argumento) //valida o argumento de tamanho passado depois do -f e -b.
 {
   for(size_t i = 0; Argumento.length() > i; i++)
   {
@@ -17,7 +17,7 @@ bool validarArgumentos::ValidarArgumentoDeTamanho(const std::string &Argumento)
   return true;
 }
 
-void validarArgumentos::validar(int argc, char *argv[]){
+void validarArgumentos::validar(int argc, char *argv[]){ //valida os argumentos da entrada.
 
     for(int i = 1; i < argc; ++i)
     {
@@ -31,7 +31,7 @@ void validarArgumentos::validar(int argc, char *argv[]){
                     i++;
                     if(ValidarArgumentoDeTamanho(argv[i]))
                     {
-                        this->qtd_barras = std::stoi(argv[i]);
+                        this->qtdBarras = std::stoi(argv[i]);
                         continue;
                     }
                     usage("Argumento de numeração errado após o: " + arg);
@@ -48,7 +48,7 @@ void validarArgumentos::validar(int argc, char *argv[]){
                     i++;
                     if(ValidarArgumentoDeTamanho(argv[i]))
                     {
-                        this->qtd_frames = std::stoi(argv[i]);
+                        this->qtdFrames = std::stoi(argv[i]);
                         continue;
                     }
                     usage("Argumento de numeração errado após o: " + arg);
@@ -73,7 +73,7 @@ bool validarArgumentos::validarArquivos(std::string& possivel_arquivo){
 
     fs::path verificar{possivel_arquivo}; //objeto path para usar funçoes da biblioteca filesystem
     
-    if(fs::is_regular_file(verificar))
+    if(fs::is_regular_file(verificar)) //verifica se é um arquivo
     {
         return true;
     }
@@ -84,10 +84,10 @@ bool validarArgumentos::validarArquivos(std::string& possivel_arquivo){
 };
 
 int validarArgumentos::getQtdBarras() const{
-     return qtd_barras;
+     return qtdBarras;
 }
 int validarArgumentos::getQtdFrames() const{
-    return qtd_frames;
+    return qtdFrames;
 }
 std::string validarArgumentos::getArquivo() const{
     return arquivo; 

@@ -30,7 +30,6 @@ target_include_directories(${APP_NAME} PUBLIC
     ${CMAKE_SOURCE_DIR}/help
     ${CMAKE_SOURCE_DIR}/BarItem
     ${CMAKE_SOURCE_DIR}/BarChart
-    ${CMAKE_SOURCE_DIR}/RunningOptions
     ${CMAKE_SOURCE_DIR}/Configuracao    
 )
 

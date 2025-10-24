@@ -9,8 +9,9 @@ class BarChart {
 private:
     std::vector<BarItem> bars;
     //std::string titulo{};
-    unsigned short int qtd_total_barras{0};
     std::string data{};
+    unsigned short int qtd_total_barras{0};
+    
     //std::string fonte{};
     //std::string escala{};
 
